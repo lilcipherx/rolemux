@@ -1,0 +1,43 @@
+version: 1
+
+pipeline:
+  - planner
+  - worker
+  - reviewer
+
+roles:
+  planner:
+    agent: codex
+    model: auto
+    effort: medium
+    timeout: 300
+    permissions:
+      allow_bash: false
+      allow_file_write: false
+
+  worker:
+    agent: claude
+    model: auto
+    effort: high
+    timeout: 600
+    permissions:
+      allow_bash: true
+      allow_file_write: true
+
+  reviewer:
+    agent: codex
+    model: auto
+    effort: high
+    timeout: 300
+    permissions:
+      allow_bash: false
+      allow_file_write: false
+
+review:
+  on_reject: worker
+  max_iterations: 3
+
+context:
+  pass_git_diff: true
+  pass_test_output: true
+  pass_previous_artifacts: true

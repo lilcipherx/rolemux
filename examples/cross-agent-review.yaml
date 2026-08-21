@@ -1,0 +1,26 @@
+version: 1
+
+pipeline:
+  - planner
+  - worker
+  - reviewer
+
+roles:
+  planner:
+    agent: claude
+    model: auto
+    effort: high
+
+  worker:
+    agent: codex
+    model: auto
+    effort: high
+
+  reviewer:
+    agent: claude
+    model: auto
+    effort: high
+
+review:
+  on_reject: worker
+  max_iterations: 3

@@ -1,0 +1,11 @@
+src/
+tests/
+.github/
+docs/
+tsconfig.json
+vitest.config.ts
+.gitignore
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+ROADMAP.md
